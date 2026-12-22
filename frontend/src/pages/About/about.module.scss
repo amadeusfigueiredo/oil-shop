@@ -1,27 +1,53 @@
-@use "@/styles/theme" as theme;
-@use "@/styles/helpers/mixins" as *;
-
 .wrapper {
-  min-height: theme.$min-height-page-small;
-
-  @include flex-justify-center;
-
-  .container {
-    width: theme.$page-width-primary;
-
-    @include flex-column-all-center;
+  max-width: 1320px;
+  width: calc(100% - 80px);
+  margin: 64px auto 96px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+  min-height: 60vh;
+  > img {
+    width: 100%;
+    height: 580px;
+    object-fit: cover;
+    border-radius: 3px;
   }
-
-  .title {
-    @include typography-large-semibold;
-
-    text-align: center;
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 28px;
+  h1 {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    letter-spacing: -0.03em;
   }
-
-  .link {
-    @include typography-semilarge-semibold;
-
-    margin-bottom: theme.$spacing-semi-regular;
-    text-align: center;
+  p {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    max-width: 440px;
+    font-size: 14px;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+  a {
+    min-height: 44px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-text-primary);
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) {
+  .wrapper {
+    width: calc(100% - 40px);
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 40px;
+    > img {
+      height: 360px;
+    }
   }
 }

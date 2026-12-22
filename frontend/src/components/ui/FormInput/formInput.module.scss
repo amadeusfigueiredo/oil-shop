@@ -13,3 +13,18 @@
 .input {
   @include form-input;
 }
+
+.input {
+  border: 1px solid var(--color-border-control);
+  border-radius: 8px;
+  min-height: 48px;
+  background: white;
+  color: var(--color-text-primary);
+  &[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+}
+.inputContainer p[role="alert"] {
+  color: var(--color-danger);
+  font-size: 0.875rem;
+}

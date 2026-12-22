@@ -45,52 +45,25 @@
   border-radius: 8px;
 }
 
-/* create custom radio */
-
+.option {
+  min-height: 52px;
+  height: auto;
+  padding: 12px;
+  gap: 12px;
+  border-color: var(--color-border-control);
+}
 .option input[type="radio"] {
-  width: 1px;
-  opacity: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
 }
-
-.option label {
-  position: relative;
-  padding-left: 30px;
-  cursor: pointer;
-
-  &::before {
-    position: absolute;
-    top: 3px;
-    left: 0;
-    width: 18px;
-    height: 18px;
-    content: "";
-    border: 1px solid grey;
-    border-radius: theme.$border-radius-circle;
-  }
-
-  &::after {
-    position: absolute;
-    top: 7px;
-    left: 4px;
-    width: 10px;
-    height: 10px;
-    content: "";
-    background-color: theme.$branding-color-primary;
-    border-radius: theme.$border-radius-circle;
-    opacity: 0;
-    transition:
-      opacity 0.3s,
-      transform 0.3s;
-    transform: scale(0);
-  }
+.demo {
+  padding: 16px;
+  margin-bottom: 24px;
+  background: var(--color-surface-page);
+  border-radius: 8px;
+  font-size: 0.875rem;
 }
-
-.option input[type="radio"]:checked + label::after {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* end create custom radio */
 
 .buttonsContainer {
   display: flex;
@@ -106,10 +79,6 @@
     flex-direction: column;
     gap: theme.$spacing-regular;
   }
-}
-
-input {
-  margin-right: -9px;
 }
 
 fieldset {

@@ -23,6 +23,23 @@ test("a guest can browse a lazy-loaded catalog and add a product to the cart", a
   })
   const user = userEvent.setup()
   render(<App />)
+  const search = await screen.findByRole("searchbox")
+  await user.type(search, "one")
+  expect(
+    await screen.findAllByRole("article", { name: /product:/ }),
+  ).toHaveLength(1)
+  await user.clear(search)
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Sort by" }),
+    "price-high",
+  )
+  expect(
+    screen.getAllByRole("article", { name: /product:/ })[0],
+  ).toHaveAccessibleName(`product: ${products[1]!.name}`)
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Sort by" }),
+    "featured",
+  )
   const card = await screen.findByRole(
     "article",
     { name: `product: ${products[0]!.name}` },
@@ -30,14 +47,27 @@ test("a guest can browse a lazy-loaded catalog and add a product to the cart", a
   )
   await user.click(
     within(card).getByRole("button", {
-      name: en.components.productCard.addProductButton,
+      name: `${en.components.productCard.addProductButton}: ${products[0]!.name}`,
     }),
   )
-  await user.click(screen.getAllByRole("link", { name: "Shopping cart" })[0]!)
+  await user.click(screen.getAllByRole("link", { name: /Shopping cart:/ })[0]!)
   const items = await screen.findByRole("list", { name: "items list" })
   expect(within(items).getByText(/test product one/i)).toBeInTheDocument()
   expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_CART) ?? "[]")).toEqual([
     { product: products[0], quantity: 1 },
   ])
   expect(window.location.pathname).toBe("/cart")
+  await user.click(screen.getByRole("button", { name: "Increase quantity" }))
+  expect(
+    JSON.parse(localStorage.getItem(LOCAL_STORAGE_CART) ?? "[]")[0].quantity,
+  ).toBe(2)
+  await user.click(
+    screen.getByRole("button", { name: `Remove ${products[0]!.name}` }),
+  )
+  expect(
+    screen.queryByRole("article", { name: "cart item" }),
+  ).not.toBeInTheDocument()
+  expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_CART) ?? "[]")).toEqual(
+    [],
+  )
 })

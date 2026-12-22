@@ -1,12 +1,10 @@
-import { ActionButton } from "@/components/ui/ActionButton"
-import { DEFAULT_PRODUCT_IMAGE } from "@/constants/media"
-import { STYLES } from "@/constants/styles"
+import { Quantity } from "@/components/storefront/Quantity"
+import { Money } from "@/components/storefront/Money"
+import { Button } from "@/components/storefront/Button"
+import { ProductImage } from "@/components/storefront/ProductImage"
 import { useCart } from "@/hooks/useCart"
 import { CartItem as ICartItem } from "@/types/Cart"
-import { getIconByName } from "@/utils/getIconByName"
-import { setDefaultImageByError } from "@/utils/setDefaultImageByError"
 import { titleCase } from "@/utils/titleCase"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { FC } from "react"
 import styles from "./cartItem.module.scss"
 
@@ -19,49 +17,35 @@ export const CartItem: FC<CartItemProps> = ({ item }) => {
   return (
     <article className={styles.cartItem} aria-label='cart item'>
       <div className={styles.body}>
-        <img
+        <ProductImage
           src={item.product.image}
           alt={item.product.name}
-          className={styles.image || DEFAULT_PRODUCT_IMAGE}
-          onError={(e) => {
-            setDefaultImageByError(e, DEFAULT_PRODUCT_IMAGE)
-          }}
+          className={styles.image}
         />
         <div className={styles.details}>
           <span className={styles.detailsName}>
             {titleCase(item.product.name, "_")}
           </span>
-          <span className={styles.detailsItem}>{item.product.description}</span>
+          <span className={styles.detailsItem}>{item.product.brand}</span>
           <span className={styles.detailsItem}>{item.product.size} ml</span>
         </div>
       </div>
       <div className={styles.selectors}>
-        <div className={styles.buttons}>
-          <ActionButton
-            action={() =>
-              updateProductQuantity(item.product.name, item.quantity - 1)
-            }
-            text={<FontAwesomeIcon icon={getIconByName("faMinus")} />}
-            className={STYLES.BUTTONS.CART_ITEM}
-          />
-          <span className={styles.quantity}>{item.quantity}</span>
-          <ActionButton
-            action={() =>
-              updateProductQuantity(item.product.name, item.quantity + 1)
-            }
-            text={<FontAwesomeIcon icon={getIconByName("faPlus")} />}
-            className={STYLES.BUTTONS.CART_ITEM}
-          />
-        </div>
+        <Quantity
+          name={item.product.name}
+          value={item.quantity}
+          onChange={(value) => updateProductQuantity(item.product.name, value)}
+        />
         <div className={styles.cost}>
-          {(item.quantity * Number(item.product.price)).toFixed(2)} €
+          <Money value={item.quantity * Number(item.product.price)} />
         </div>
         <div className={styles.deleteButtonWrapper}>
-          <ActionButton
-            action={() => removeProduct(item.product.name)}
-            text={<FontAwesomeIcon icon={getIconByName("faTrash")} />}
-            className={STYLES.BUTTONS.CART_ITEM}
-          />
+          <Button
+            aria-label={`Remove ${item.product.name}`}
+            onClick={() => removeProduct(item.product.name)}
+          >
+            ×
+          </Button>
         </div>
       </div>
     </article>

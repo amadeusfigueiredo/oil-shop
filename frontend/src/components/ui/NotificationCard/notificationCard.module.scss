@@ -1,39 +1,24 @@
-@use "@/styles/theme" as theme;
-@use "@/styles/media" as media;
-@use "@/styles/helpers/mixins" as *;
-
 .container {
-  user-select: none;
-}
-
-.modal {
   position: fixed;
-  inset: 0;
-  display: flex;
-  justify-content: flex-end;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  background: rgb(0 0 0 / 50%);
-  transition: opacity 0.3s ease-in-out;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  pointer-events: none;
 }
-
 .card {
-  width: fit-content;
-  height: fit-content;
-  padding: theme.$spacing-semi-regular-large;
-  margin: 40vh auto;
-  border: theme.$border-regular-component;
-  overflow: hidden;
-  color: theme.$font-color-contrast;
-  text-align: center;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  background-color: theme.$branding-color-tertiary;
-  border: none;
-  border-radius: theme.$border-radius-small;
-  box-shadow: theme.$box-shadow-primary;
-
-  @include flex-all-center;
-  @include typography-medium-semibold;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px;
+  background: var(--color-text-primary);
+  color: white;
+  border-radius: 3px;
+  font-size: 13px;
+  box-shadow: 0 8px 32px #29352e24;
+  span {
+    color: #dfe5d4;
+  }
 }

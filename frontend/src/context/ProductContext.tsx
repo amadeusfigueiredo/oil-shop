@@ -8,6 +8,9 @@ import {
 } from "react"
 
 type Value = {
+  loading?: boolean
+  catalogError?: string | null
+  retryCatalog?: () => void
   products: Product[]
   setProducts: Dispatch<SetStateAction<Product[]>>
   onCreateProduct: (data: {

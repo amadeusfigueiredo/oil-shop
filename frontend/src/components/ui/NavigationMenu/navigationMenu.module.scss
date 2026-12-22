@@ -1,39 +1,24 @@
-@use "@/styles/theme" as theme;
-@use "@/styles/media" as media;
-@use "@/styles/helpers/mixins" as *;
-
 .navigationMenu {
-  display: flex;
-  height: 68px;
-  width: 100%;
-
-  button {
-    font-family: theme.$font-family-primary;
-    color: theme.$font-color-light;
-    text-decoration: underline 1px theme.$font-color-light;
-    text-underline-offset: 0.125rem;
-
-    @include typography-semilarge-normal;
-
-    &:hover {
-      text-decoration: none;
-      color: theme.$branding-color-primary;
-    }
-  }
+  border-bottom: 1px solid var(--color-border-control);
 }
-
 .list {
-  justify-content: space-evenly;
-  width: 100%;
-
-  @include flex-align-center;
-
-  @include media.tablet-down {
-    flex-direction: row;
-    gap: theme.$spacing-semi-regular;
-  }
+  max-width: 1280px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 8px 16px;
 }
-
-.listItem {
-  @include flex-align-center;
+.listItem button {
+  min-height: 44px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  border: 0;
+  padding: 8px;
+  text-decoration: none;
+  &:hover {
+    color: var(--color-action);
+  }
 }

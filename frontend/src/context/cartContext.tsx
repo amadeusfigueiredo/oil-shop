@@ -43,7 +43,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       })
 
       setNotification(
-        `${quantity} ${titleCase(product.name, "_")} were added to your cart`,
+        `Added to your bag: ${quantity} × ${titleCase(product.name, "_")}`,
       )
       setTimeout(() => setNotification(null), 1300)
     }

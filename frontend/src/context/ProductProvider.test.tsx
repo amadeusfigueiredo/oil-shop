@@ -95,3 +95,21 @@ describe("ProductProvider", () => {
     expect(result.current.products).toHaveLength(0)
   })
 })
+
+it("recovers the catalog after a failed request", async () => {
+  vi.mocked(getProducts)
+    .mockRejectedValueOnce(new Error("Offline"))
+    .mockResolvedValueOnce({ status: 200, data: products } as AxiosResponse<
+      Product[]
+    >)
+  vi.mocked(getProductCategories).mockResolvedValue({
+    status: 200,
+    data: productCategories,
+  } as AxiosResponse<Category[]>)
+  const { result } = renderHook(() => useProductContext(), { wrapper: Wrapper })
+  await waitFor(() => expect(result.current.catalogError).toBe("Offline"))
+  expect(result.current.loading).toBe(false)
+  act(() => result.current.retryCatalog?.())
+  await waitFor(() => expect(result.current.products).toHaveLength(2))
+  expect(result.current.catalogError).toBeNull()
+})

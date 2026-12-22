@@ -1,70 +1,42 @@
-@use "@/styles/theme" as theme;
-@use "@/styles/media" as media;
-@use "@/styles/helpers/mixins" as *;
-
 .cartPage {
-  @include small-page-wrapper;
-
-  margin: theme.$spacing-huge 0;
-
-  @include media.mobile {
-    margin: theme.$spacing-regular 0;
+  max-width: 1280px;
+  width: calc(100% - 48px);
+  margin: 48px auto 80px;
+  min-height: 65vh;
+  > h1 {
+    margin-bottom: 32px;
   }
 }
-
 .container {
-  display: flex;
-  width: 86%;
-
-  @include media.widescreen-down {
-    width: 90%;
-  }
-
-  @include media.desktop-down {
-    flex-direction: column;
-    width: 90%;
-  }
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  gap: 40px;
+  align-items: start;
 }
-
 .list {
-  @include flex-column;
-
-  flex-grow: 1;
-  flex-shrink: 1;
-  justify-content: center;
-  width: 60%;
-
-  @include media.desktop-down {
-    width: 100%;
-    margin-bottom: theme.$spacing-regular;
-  }
+  min-width: 0;
 }
-
 .item {
-  margin-top: theme.$spacing-regular;
-
-  hr {
-    margin-top: theme.$spacing-regular;
-
-    @include media.desktop-down {
-      margin-top: 0;
-    }
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-border-control);
+  &:first-child {
+    padding-top: 0;
   }
-
-  &:last-child hr {
+  hr {
     display: none;
   }
-
-  &:first-child {
-    @include media.desktop-down {
-      margin-top: 0;
-    }
+}
+.message {
+  padding: 40px 0;
+}
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
   }
 }
-
-.message {
-  @include flex-all-center;
-
-  height: 9rem;
-  font-size: theme.$font-size-semi-medium;
+@media (max-width: 599px) {
+  .cartPage {
+    width: calc(100% - 32px);
+    margin-top: 32px;
+  }
 }

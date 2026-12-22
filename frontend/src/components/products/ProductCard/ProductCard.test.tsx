@@ -89,7 +89,14 @@ describe("ProductCard", () => {
 
   test("renders product price correctly", () => {
     renderCard()
-    expect(screen.getByText(`${product.price} €`)).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        new Intl.NumberFormat("en-IE", {
+          style: "currency",
+          currency: "EUR",
+        }).format(product.price),
+      ),
+    ).toBeInTheDocument()
   })
 
   test("renders product size correctly", () => {

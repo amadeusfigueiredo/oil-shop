@@ -18,6 +18,8 @@ export const useProductDetails = () => {
         const response = await getProductById(Number(id))
         if (response?.status === 200) {
           setProduct(response.data)
+        } else {
+          throw new Error("Product not found")
         }
       } catch {
         navigate(SHOP)

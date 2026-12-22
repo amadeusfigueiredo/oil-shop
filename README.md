@@ -95,3 +95,15 @@ TypeScript remains on 6.0.x because the current TypeScript ESLint parser support
 The manifests document two transitive security overrides: Minimatch 11 for compatible named-export consumers, and UUID 11 for Sequelize's CommonJS-compatible UUID API. Keep these overrides until upstream dependency ranges include the patched versions; rerun `npm ls --all`, `npm audit`, and the quality checks when changing them. Commit lockfile changes together with manifest updates.
 
 The backend Docker image installs only production dependencies and runs as the `node` user. Standard build: `docker build -t oil-shop-backend backend`. In a managed environment with a proxy CA, pass `--secret id=proxy_ca,src="$CODEX_PROXY_CERT"`; the CA is mounted only during installation and is not copied into the image.
+
+## Deployment
+
+The current target is Netlify (frontend and Express Functions) with the existing Neon PostgreSQL account. See [deployment setup](docs/deployment.md) for environment variables, migrations, preview isolation, and validation. The legacy `backend/fly.toml` is retained as history and is not used by this setup.
+
+To preview the redesign locally without a database:
+
+```sh
+VITE_DEMO_MODE=true npm start --prefix frontend
+```
+
+Demo mode shows the sample catalog and a local-only checkout review. Switch it off when the real API and Neon environment are ready.

@@ -1,5 +1,5 @@
 import { camelToTitleCase } from "@/utils/camelToTitleCase"
-import { ChangeEvent, FC } from "react"
+import { ChangeEvent, FC, useId } from "react"
 import styles from "./formInput.module.scss"
 
 interface FormInputProps {
@@ -9,6 +9,8 @@ interface FormInputProps {
   placeholder?: string
   label: string
   type?: string
+  error?: string
+  help?: string
   file?: File
 }
 
@@ -18,16 +20,19 @@ export const FormInput: FC<FormInputProps> = ({
   onChangeListener,
   label,
   type = "text",
+  error,
+  help,
 }) => {
+  const fieldId = useId()
   return (
     <>
       {name === "image" ? (
         <div className={styles.inputContainer}>
-          <label htmlFor='fileInput'></label>
+          <label htmlFor={fieldId}>{label}</label>
           <input
             type='file'
             name='image'
-            id='fileInput'
+            id={fieldId}
             onChange={onChangeListener}
             required
           />
@@ -35,19 +40,32 @@ export const FormInput: FC<FormInputProps> = ({
       ) : (
         <div className={styles.item}>
           <div className={styles.inputContainer}>
-            <label className={styles.label} htmlFor={`${name}-input`}>
+            <label className={styles.label} htmlFor={fieldId}>
               {camelToTitleCase(label)}
             </label>
             <input
               className={styles.input}
               type={type}
-              id={`${name}-input`}
+              id={fieldId}
+              aria-invalid={!!error}
+              aria-describedby={error || help ? `${fieldId}-help` : undefined}
               name={name}
               onChange={onChangeListener}
               value={value}
               required
-              autoComplete='true'
+              autoComplete={
+                name === "email"
+                  ? "email"
+                  : name === "password"
+                    ? "current-password"
+                    : "on"
+              }
             />
+            {(error || help) && (
+              <p id={`${fieldId}-help`} role={error ? "alert" : undefined}>
+                {error || help}
+              </p>
+            )}
           </div>
         </div>
       )}

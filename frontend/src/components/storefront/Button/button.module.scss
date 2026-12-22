@@ -1,0 +1,17 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--color-action);
+  color: white;
+  font-weight: 700;
+  transition: background 0.15s;
+  &:hover:not(:disabled) {
+    background: var(--color-action-hover);
+  }
+}

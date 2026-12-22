@@ -12,7 +12,7 @@ import styles from "./paymentForm.module.scss"
 export const PaymentForm: FC = () => {
   const [paymentMethod, setPaymentMethod] = useState("")
   const { submitOrder } = useSubmitOrder()
-  const { translate } = useTranslation()
+  const { translate, language } = useTranslation()
   const { setNotification } = useNotificationContext()
   const text = translate.pages.payment
   const navigate = useNavigate()
@@ -31,6 +31,11 @@ export const PaymentForm: FC = () => {
         <header className={styles.title}>
           <h2>{text.title}</h2>
         </header>
+        <p className={styles.demo}>
+          {language === "de"
+            ? "Demo-Checkout: Es wird keine Zahlung verarbeitet. Keine Zahlungsdaten eingeben."
+            : "Demo checkout: no payment is processed. Do not enter payment details."}
+        </p>
         <fieldset className={styles.options}>
           <legend className={styles.subtitle}>{text.legend}</legend>
           <div className={styles.option}>
@@ -67,7 +72,9 @@ export const PaymentForm: FC = () => {
           </ActionButton>
           <SubmitButton
             className={STYLES.BUTTONS.ACTION}
-            text={text.paymentButton}
+            text={
+              language === "de" ? "Demo-Bestellung prüfen" : "Review demo order"
+            }
           />
         </div>
       </form>

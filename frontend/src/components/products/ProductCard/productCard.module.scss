@@ -1,82 +1,100 @@
-@use "@/styles/theme" as theme;
-@use "@/styles/media" as media;
-@use "@/styles/helpers/mixins" as *;
-
 .wrapper {
-  width: 256px;
-  height: 454px;
-  margin: theme.$spacing-semi-large;
-  overflow: hidden;
-  cursor: pointer;
-  border: solid 1px theme.$background-color-primary;
-  border-radius: theme.$border-radius-regular;
-
-  @include media.mobile {
-    margin: theme.$spacing-semi-large 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  > button {
+    margin-top: auto;
+    width: 100%;
+    background: transparent;
+    color: var(--color-text-primary);
+    border-color: var(--color-border-control);
+    padding-inline: 8px;
+    font-size: 12px;
+    font-weight: 400;
+    &:hover:not(:disabled) {
+      background: var(--color-action);
+      color: white;
+      border-color: var(--color-action);
+    }
   }
 }
-
-.container {
-  width: calc(100% - theme.$spacing-smaller * 2);
-  margin: theme.$spacing-regular theme.$spacing-smaller;
-
-  @include flex-column-align-center;
-}
-
 .body {
-  width: 80%;
-
-  @include flex-column-align-center;
+  display: block;
 }
-
 .imageContainer {
-  width: 100%;
-  height: 226px;
-  margin-bottom: theme.$spacing-regular-large;
-
-  @include flex-all-center;
+  display: grid;
+  place-items: center;
+  height: 280px;
+  background: #eeeee7;
+  border-radius: 3px;
+  margin-bottom: 18px;
+  transition: background 0.2s;
 }
-
 .image {
-  @include responsive-image;
+  width: auto;
+  max-width: 75%;
+  height: auto;
+  max-height: 190px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.25s;
 }
-
-.data {
-  width: 100%;
-  max-width: 100%;
-  margin-bottom: theme.$spacing-regular-large;
-  text-align: center;
-
-  @include single-line-overflow-hidden;
-  @include flex-column-align-center;
+.body:hover {
+  .image {
+    transform: translateY(-5px);
+  }
+  .imageContainer {
+    background: #e7e9df;
+  }
 }
-
+.brand {
+  color: var(--color-text-secondary);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
 .name {
-  max-width: 100%;
-  color: theme.$font-color-light;
-
-  @include single-line-overflow-hidden;
-  @include typography-medium-semibold;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 27px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  margin: 4px 0;
 }
-
-.size,
+.size {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
 .price {
-  max-width: 100%;
-  font-family: theme.$font-family-primary;
-  color: theme.$font-color-light;
-
-  @include typography-semimedium-normal;
-  @include single-line-overflow-hidden;
+  margin-top: 12px;
+  font-size: 14px;
 }
-
-.addButtonContainer {
-  width: 80%;
-  pointer-events: auto;
-  opacity: 1;
-
-  @include flex-align-center;
+@media (max-width: 599px) {
+  .wrapper {
+    gap: 12px;
+  }
+  .imageContainer {
+    height: 210px;
+    margin-bottom: 16px;
+  }
+  .image {
+    max-height: 150px;
+  }
+  .name {
+    font-size: 24px;
+  }
+  .brand {
+    font-size: 8px;
+  }
 }
-
-.loading {
-  @include typography-medium-semibold;
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+  .body:hover .image {
+    transform: none;
+  }
 }

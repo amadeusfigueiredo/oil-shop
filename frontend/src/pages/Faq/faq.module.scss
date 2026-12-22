@@ -1,43 +1,49 @@
-@use "@/styles/theme" as theme;
-@use "@/styles/media" as media;
-@use "@/styles/helpers/mixins" as *;
-
-.faqPage {
-  @include flex-justify-center;
-}
-
-.listContainer {
-  width: theme.$page-width-primary;
-  max-width: 1420px;
-  margin: theme.$spacing-extra-large 0;
-
-  @include flex-column-align-center;
-
-  @include media.tablet-down {
-    margin: theme.$spacing-large 0;
+.wrapper {
+  max-width: 1120px;
+  width: calc(100% - 80px);
+  margin: 72px auto 112px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  min-height: 50vh;
+  header > p {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--color-text-secondary);
+  }
+  h1 {
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    margin: 24px 0;
+    letter-spacing: -0.03em;
+  }
+  a {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: 12px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--color-border-control);
+  }
+  details {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--color-border-control);
+  }
+  summary {
+    cursor: pointer;
+    font-size: 17px;
+    min-height: 32px;
+  }
+  details p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+    margin-top: 20px;
   }
 }
-
-.title {
-  margin-bottom: theme.$spacing-semi-regular-semi-large;
-  text-align: center;
-  color: theme.$branding-color-tertiary;
-
-  @include typography-large-semibold;
-
-  @include media.tablet-down {
-    @include typography-semilarge-semibold;
-  }
-}
-
-.text {
-  margin-bottom: theme.$spacing-large;
-  text-align: center;
-
-  @include typography-semilarge-normal;
-  font-weight: theme.$font-weight-light;
-
-  @include media.tablet-down {
-    font-size: theme.$font-size-medium;
+@media (max-width: 700px) {
+  .wrapper {
+    width: calc(100% - 40px);
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 40px;
   }
 }

@@ -8,11 +8,12 @@ import styles from "./cart.module.scss"
 
 export const Cart: FC = () => {
   const { cart } = useCart()
-  const { translate } = useTranslation()
+  const { translate, language } = useTranslation()
   const text = translate.pages.cart
 
   return (
     <main className={styles.cartPage}>
+      <h1>{language === "de" ? "Deine Tasche" : "Your bag"}</h1>
       <section className={styles.container}>
         <ul className={styles.list} aria-label='items list'>
           {cart.length > 0 ? (
@@ -26,9 +27,9 @@ export const Cart: FC = () => {
               </li>
             ))
           ) : (
-            <div className={styles.message}>
+            <li className={styles.message}>
               <h3>{text.emptyCart}</h3>
-            </div>
+            </li>
           )}
         </ul>
         <CartOrderSummary />

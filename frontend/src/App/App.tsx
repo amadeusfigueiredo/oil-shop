@@ -1,3 +1,4 @@
+import "@/demo/network"
 import { MatchedItemsProvider } from "@/context/matchedItemsContext"
 import { BrowserRouter } from "react-router-dom"
 import { CartProvider } from "../context/cartContext"

@@ -1,22 +1,15 @@
-@use "@/styles/theme" as theme;
-@use "@/styles/media" as media;
-@use "@/styles/helpers/mixins" as *;
-
 .wrapper {
-  min-height: theme.$min-height-page-small;
-
-  @include flex-justify-center;
+  max-width: 1280px;
+  width: calc(100% - 48px);
+  margin: 48px auto 80px;
+  min-height: 65vh;
 }
-
 .container {
-  width: 80%;
-  margin: 80px 0;
-
-  @include flex-justify-center;
-
-  @include media.mobile {
-    gap: 40px;
-    width: 100%;
-    margin: 60px 0;
+  width: 100%;
+}
+@media (max-width: 599px) {
+  .wrapper {
+    width: calc(100% - 32px);
+    margin-top: 24px;
   }
 }

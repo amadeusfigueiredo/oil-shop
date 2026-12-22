@@ -1,14 +1,32 @@
-@use "@/styles/theme" as theme;
-@use "@/styles/media" as media;
-@use "@/styles/helpers/mixins" as *;
-
 .footer {
-  padding-top: theme.$spacing-semi-regular;
-  width: 100%;
-  font-family: theme.$font-family-primary;
-  color: theme.$font-color-contrast;
-  text-align: center;
-  background-color: theme.$branding-color-tertiary;
-
-  @include flex-column;
+  padding: 56px max(24px, calc((100% - 1320px) / 2));
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 32px;
+  border-top: 1px solid var(--color-border-control);
+  background: #29392e;
+  color: #f6f4ed;
+  font-size: 0.875rem;
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 32px;
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+  p {
+    color: #cbd2c6;
+    margin-top: 12px;
+  }
+}
+.logo {
+  font:
+    64px "Cormorant Garamond",
+    serif;
+  color: #f6f4ed;
 }

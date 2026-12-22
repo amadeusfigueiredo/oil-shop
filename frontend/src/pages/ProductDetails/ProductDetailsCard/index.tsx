@@ -1,94 +1,74 @@
-import { ActionButton } from "@/components/ui/ActionButton"
-import { DEFAULT_PRODUCT_IMAGE } from "@/constants/media"
+import { Button } from "@/components/storefront/Button"
+import { ProductImage } from "@/components/storefront/ProductImage"
+import { Quantity } from "@/components/storefront/Quantity"
+import { Money } from "@/components/storefront/Money"
 import { SHOP } from "@/constants/routes"
-import { STYLES } from "@/constants/styles"
 import { useCart } from "@/hooks/useCart"
 import { useProductDetails } from "@/hooks/useProductDetails"
 import { useTranslation } from "@/hooks/useTranslation"
-import { setDefaultImageByError } from "@/utils/setDefaultImageByError"
 import { titleCase } from "@/utils/titleCase"
-import { FC } from "react"
 import { Link } from "react-router-dom"
 import styles from "./productDetailsCard.module.scss"
-import { useProductContext } from "@/context/useProductContext"
-
-export const ProductDetailsCard: FC = () => {
-  const { product, quantity } = useProductDetails()
+export const ProductDetailsCard = () => {
+  const { product, quantity, setQuantity } = useProductDetails()
   const { addProduct } = useCart()
-  const { components } = useTranslation()
-  const { setSortCategory } = useProductContext()
-  const text = components.productDetailsCard
-
+  const { components, language } = useTranslation()
+  if (!product)
+    return (
+      <p role='status'>
+        {language === "de" ? "Öl wird geladen…" : "Loading oil…"}
+      </p>
+    )
   return (
-    <>
-      {product && (
-        <article className={styles.card}>
-          <section className={styles.body}>
-            <div className={styles.imageContainer}>
-              <img
-                className={styles.image}
-                src={product.image}
-                alt={product.name}
-                onError={(e) =>
-                  setDefaultImageByError(e, DEFAULT_PRODUCT_IMAGE)
-                }
-              />
-            </div>
-            <div className={styles.data}>
-              <ul className={styles.list}>
-                <li className={`${styles.listItem} ${styles.nameContainer}`}>
-                  <span className={styles.name}>
-                    {titleCase(product.name, " ")}
-                  </span>
-                </li>
-                <li className={styles.listItem}>
-                  <Link
-                    to={SHOP}
-                    onClick={() => setSortCategory(product.category?.name)}
-                  >
-                    <span className={styles.categoryLink}>
-                      {titleCase(product.category?.name ?? "", " ")}
-                    </span>
-                  </Link>
-                </li>
-                <li className={styles.listItem}>
-                  <span className={styles.price}>{product.price} €</span>
-                </li>
-                <li className={styles.listItem}>
-                  <span className={styles.size}>
-                    {text.quantity}: {product.size} ml
-                  </span>
-                </li>
-                <li className={styles.listItem}>
-                  <span className={styles.priceInfo}>{text.priceInfo}</span>
-                </li>
-                <div className={styles.separator} role='separator'></div>
-                <li
-                  className={`${styles.listItem} ${styles.descriptionContainer}`}
-                >
-                  <div>
-                    <span className={styles.description}>
-                      {product.details}
-                    </span>
-                  </div>
-                  <div>
-                    <span className={styles.description}>
-                      {product.description}
-                    </span>
-                  </div>
-                </li>
-              </ul>
-              <div className={styles.buttonContainer}>
-                <ActionButton
-                  action={() => addProduct(product, quantity)}
-                  className={STYLES.BUTTONS.ADD_PRODUCT}
-                  text={components.addOneToCartButton.text}
-                />
-              </div>
-            </div>
-          </section>
-        </article>
-      )}
-    </>
+    <article className={styles.card}>
+      <Link to={SHOP}>
+        ← {language === "de" ? "Zur Kollektion" : "Back to the collection"}
+      </Link>
+      <div className={styles.body}>
+        <div className={styles.imageContainer}>
+          <ProductImage
+            className={styles.image}
+            src={product.image}
+            alt={product.name}
+          />
+        </div>
+        <section className={styles.data}>
+          <p>{product.brand}</p>
+          <h1>{titleCase(product.name, "_")}</h1>
+          <p>
+            {product.category?.name} · {product.size} ml
+          </p>
+          <p className={styles.price}>
+            <Money value={product.price} />
+          </p>
+          <p className={styles.priceInfo}>
+            {components.productDetailsCard.priceInfo}
+          </p>
+          <details className={styles.disclosure}>
+            <summary>
+              {language === "de" ? "Produktinformationen" : "The details"}
+            </summary>
+            <p>
+              {product.brand} · {product.size} ml · {product.category?.name}
+            </p>
+            <p>
+              {language === "de"
+                ? "Bitte vor der Anwendung die Hinweise des Herstellers beachten."
+                : "Please follow the manufacturer's directions before use."}
+            </p>
+          </details>
+          <div className={styles.buttonContainer}>
+            <Quantity
+              name={product.name}
+              value={quantity}
+              onChange={setQuantity}
+            />
+            <Button onClick={() => addProduct(product, quantity)}>
+              {components.addOneToCartButton.text}
+            </Button>
+          </div>
+        </section>
+      </div>
+    </article>
   )
 }

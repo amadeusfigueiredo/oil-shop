@@ -1,3 +1,5 @@
+import { DEMO_MODE } from "@/demo/catalog"
+import { DemoAccount } from "@/demo/Account"
 import { SHOP, SIGN_UP } from "@/constants/routes"
 import { useTranslation } from "@/hooks/useTranslation"
 import { getIconByName } from "@/utils/getIconByName"
@@ -10,6 +12,7 @@ import styles from "./login.module.scss"
 export const Login: FC = () => {
   const { translate } = useTranslation()
   const text = translate.pages.login
+  if (DEMO_MODE) return <DemoAccount />
 
   return (
     <main className={styles.loginPage} aria-label='Login page'>

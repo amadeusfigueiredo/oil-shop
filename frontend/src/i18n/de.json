@@ -128,7 +128,6 @@
       "haveAccount": "Haben Sie ein Konto?",
       "createCustomer": "Kundenkonto erstellen",
       "doNotHaveAccount": "Haben Sie kein Konto?",
-
       "or": "oder",
       "passwordLost": "Haben Sie Ihr Passwort vergessen?",
       "firstName": "Vorname",
@@ -157,7 +156,6 @@
       }
     },
     "signUpAdmin": {},
-
     "payment": {
       "backButton": "Zurück",
       "paymentButton": "Bezahlen",
@@ -187,7 +185,7 @@
   },
   "components": {
     "addOneToCartButton": {
-      "text": "in den Warenkorb"
+      "text": "In die Tasche"
     },
     "accountHeader": {
       "greeting": "Wilkommen,",
@@ -423,7 +421,7 @@
     },
     "productCard": {
       "loading": "Produkt wird geladen",
-      "addProductButton": "in den Warenkorb",
+      "addProductButton": "In die Tasche",
       "addProductButtonLabel": "Fügen Sie das Produkt Ihrem Warenkorb hinzu"
     },
     "productDetailsCard": {

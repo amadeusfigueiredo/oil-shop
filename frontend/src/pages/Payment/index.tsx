@@ -1,3 +1,5 @@
+import { DEMO_MODE } from "@/demo/catalog"
+import { DemoCheckout } from "@/demo/Checkout"
 import { scrollToTop } from "@/utils/scrollToTop"
 import { FC } from "react"
 import { PaymentForm } from "./PaymentForm"
@@ -9,7 +11,7 @@ export const Payment: FC = () => {
   return (
     <main className={styles.paymentPage}>
       <section className={styles.paymentFormContainer}>
-        <PaymentForm />
+        {DEMO_MODE ? <DemoCheckout /> : <PaymentForm />}
       </section>
     </main>
   )

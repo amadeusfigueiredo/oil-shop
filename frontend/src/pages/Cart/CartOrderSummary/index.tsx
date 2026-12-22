@@ -1,3 +1,5 @@
+import { Money } from "@/components/storefront/Money"
+import { DEMO_MODE } from "@/demo/catalog"
 import { SHIPPING_COST } from "@/constants/cart"
 import { LOGIN, PAYMENT, SHOP } from "@/constants/routes"
 import { useUserContext } from "@/context/userContext"
@@ -20,9 +22,14 @@ export const CartOrderSummary: FC = () => {
 
   const renderLink = () => {
     if (cart.length > 0) {
-      const route = isLoggedIn ? PAYMENT : LOGIN
-      const label = isLoggedIn ? "confirm order" : "login to purchase"
-      const text = isLoggedIn ? "Confirm Purchase" : "login to purchase"
+      const route = isLoggedIn || DEMO_MODE ? PAYMENT : LOGIN
+      const label =
+        isLoggedIn || DEMO_MODE ? "confirm order" : "login to purchase"
+      const text = DEMO_MODE
+        ? "Review demo order"
+        : isLoggedIn
+          ? "Confirm Purchase"
+          : "login to purchase"
 
       return (
         <Link className={styles.link} to={route} aria-label={label}>
@@ -51,11 +58,15 @@ export const CartOrderSummary: FC = () => {
       <dl className={styles.details}>
         <div className={styles.item}>
           <dt className={styles.field}>{text.orderSubtotal}</dt>
-          <dd className={styles.value}>{getTotalCost(cart).toFixed(2)} €</dd>
+          <dd className={styles.value}>
+            <Money value={getTotalCost(cart)} />
+          </dd>
         </div>
         <div className={styles.item}>
           <dt className={styles.field}>{text.orderShipping} </dt>
-          <dd className={styles.value}>{SHIPPING_COST.toFixed(2)} €</dd>
+          <dd className={styles.value}>
+            <Money value={SHIPPING_COST} />
+          </dd>
         </div>
         <div className={styles.divider}>
           <hr />
@@ -63,7 +74,7 @@ export const CartOrderSummary: FC = () => {
         <div className={styles.item}>
           <dt className={styles.field}>{text.orderTotal}</dt>
           <dd className={styles.totalValue}>
-            {cartTotalSum(cart, SHIPPING_COST).toFixed(2)} €
+            <Money value={cartTotalSum(cart, SHIPPING_COST)} />
           </dd>
         </div>
       </dl>

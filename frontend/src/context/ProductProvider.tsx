@@ -32,6 +32,14 @@ type Props = {
 }
 
 export function ProductProvider({ children }: Props) {
+  const [loading, setLoading] = useState(true)
+  const [catalogError, setCatalogError] = useState<string | null>(null)
+  const [catalogAttempt, setCatalogAttempt] = useState(0)
+  const retryCatalog = useCallback(() => {
+    setLoading(true)
+    setCatalogError(null)
+    setCatalogAttempt((value) => value + 1)
+  }, [])
   const [sortCategory, setSortCategory] = useState<string | undefined>("")
   const [categories, setCategories] = useState<Category[]>([])
   const [products, setProducts] = useState<Product[]>([])
@@ -44,7 +52,10 @@ export function ProductProvider({ children }: Props) {
         if (active && response.status === 200) setProducts(response.data)
       })
       .catch((error: unknown) => {
-        if (active) onSetNotification(getErrorMessage(error))
+        if (active) setCatalogError(getErrorMessage(error))
+      })
+      .finally(() => {
+        if (active) setLoading(false)
       })
     void getProductCategories()
       .then((response) => {
@@ -56,7 +67,7 @@ export function ProductProvider({ children }: Props) {
     return () => {
       active = false
     }
-  }, [onSetNotification])
+  }, [onSetNotification, catalogAttempt])
 
   const onDeleteProduct = useCallback(
     async (e: MouseEvent, id: number): Promise<void> => {
@@ -147,6 +158,9 @@ export function ProductProvider({ children }: Props) {
 
   const value = useMemo(
     () => ({
+      loading,
+      catalogError,
+      retryCatalog,
       products,
       setProducts,
       onCreateProduct,
@@ -157,6 +171,9 @@ export function ProductProvider({ children }: Props) {
       categories,
     }),
     [
+      loading,
+      catalogError,
+      retryCatalog,
       products,
       onCreateProduct,
       onUpdateProduct,

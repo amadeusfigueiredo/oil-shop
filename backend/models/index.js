@@ -12,6 +12,9 @@ if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required');
 const sequelize = new Sequelize(process.env.DATABASE_URL, {
   dialect: 'postgres',
   protocol: 'postgres',
+  // Keep each warm function's pool small; Neon provides the shared pooler.
+  pool: { max: 2, min: 0, idle: 1000, acquire: 20000 },
+  logging: process.env.NODE_ENV === 'production' ? false : console.log,
 });
 
 const db = {};

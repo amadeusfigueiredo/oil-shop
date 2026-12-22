@@ -1,171 +1,84 @@
-@use "@/styles/theme" as theme;
-@use "@/styles/media" as media;
-@use "@/styles/helpers/mixins" as *;
-
 .card {
   width: 100%;
-
-  @include flex-column-all-center;
-
-  @include media.mobile {
-    margin: 0 theme.$spacing-semi-regular-large;
+  > a {
+    display: inline-block;
+    margin-bottom: 32px;
+    color: var(--color-text-secondary);
   }
 }
-
 .body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 6vw, 80px);
+  align-items: center;
+}
+.imageContainer {
+  min-height: 460px;
+  background: #eeeee7;
+  border: 1px solid var(--color-border-control);
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+}
+.image {
+  max-width: min(220px, 80%);
+  max-height: 280px;
+  object-fit: contain;
+}
+.data {
   display: flex;
-  justify-content: space-evenly;
-  width: theme.$page-width-primary;
-  max-width: 920px;
-
-  @include media.desktop-down {
-    justify-content: space-between;
-    width: 76%;
-  }
-
-  @include media.tablet-down {
-    justify-content: space-between;
-    width: 86%;
-  }
-
-  @include media.desktop-down {
-    width: 100%;
-
-    @include flex-column-align-center;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  > p {
+    color: var(--color-text-secondary);
   }
 }
-
-.imageContainer {
-  width: 400px;
-  height: 400px;
-  margin-right: theme.$spacing-semi-regular-semi-large;
-
-  @include flex-all-center;
-
-  @include media.desktop-down {
-    margin-right: 0;
-    margin-bottom: theme.$spacing-semi-regular-semi-large;
+.price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary) !important;
+}
+.priceInfo {
+  font-size: 0.875rem;
+}
+.buttonContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+}
+@media (max-width: 700px) {
+  .body {
+    grid-template-columns: 1fr;
   }
-
-  @include media.mobile {
-    width: 200px;
-    height: 200px;
+  .imageContainer {
+    min-height: 320px;
+  }
+  .data {
+    gap: 16px;
   }
 }
 
 .image {
-  user-select: none;
-
-  @include responsive-image;
+  mix-blend-mode: multiply;
+}
+.data h1 {
+  font-size: clamp(3rem, 5vw, 5rem);
+  letter-spacing: -0.025em;
 }
 
-.data {
-  width: 50%;
-  height: auto;
-  flex-wrap: wrap;
-  font-family: theme.$font-family-primary;
-
-  @include flex-column-all-center;
-
-  @include media.desktop-down {
-    width: 100%;
-  }
-}
-
-.list {
+.disclosure {
   width: 100%;
-
-  @include media.desktop-down {
-    @include flex-column;
-    align-items: flex-start;
+  border-block: 1px solid var(--color-border-control);
+  padding: 16px 0;
+  font-size: 13px;
+  summary {
+    cursor: pointer;
+    padding-block: 6px;
   }
-}
-
-.listItem {
-  height: auto;
-  user-select: none;
-  overflow-wrap: break-word;
-}
-
-.categoryLink {
-  display: inline-block;
-  color: theme.$branding-color-primary;
-
-  @include typography-semilarge-semibold;
-
-  &:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    color: theme.$branding-color-tertiary;
-    text-underline-offset: 0.125rem;
+  p {
+    margin-top: 16px;
+    color: var(--color-text-secondary);
   }
-}
-
-.price {
-  color: theme.$branding-color-tertiary;
-
-  @include typography-huge-semibold;
-
-  @include media.mobile {
-    font-size: theme.$font-size-extra-large;
-  }
-}
-
-.nameContainer {
-  margin-bottom: theme.$spacing-regular;
-}
-
-.name {
-  color: theme.$branding-color-tertiary;
-
-  @include typography-huge-semibold;
-
-  @include media.mobile {
-    font-size: theme.$font-size-extra-large;
-  }
-}
-
-.size {
-  color: theme.$branding-color-tertiary;
-
-  @include typography-semimedium-normal;
-}
-.description {
-  color: theme.$branding-color-tertiary;
-  word-wrap: break-word;
-  overflow: hidden;
-  text-overflow: ellipsis;
-
-  @include typography-semimedium-normal;
-}
-
-.priceInfo {
-  font-size: theme.$font-size-smallest;
-  color: theme.$branding-color-tertiary;
-}
-
-.buttonContainer {
-  display: flex;
-  gap: theme.$spacing-regular;
-  width: 100%;
-}
-
-.separator {
-  width: 100%;
-  margin: theme.$spacing-semi-regular 0px;
-  color: theme.$font-color-light;
-
-  @include flex-align-center;
-
-  &::before,
-  &::after {
-    content: "";
-    flex: 1;
-    border-top: 1px solid theme.$background-color-hover-secondary;
-  }
-}
-
-.descriptionContainer {
-  margin-bottom: theme.$spacing-semi-regular;
-  width: 100%;
 }

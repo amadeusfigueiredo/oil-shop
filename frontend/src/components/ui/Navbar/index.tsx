@@ -1,93 +1,125 @@
-import { WITHOUT_NAVBAR } from "@/constants/routes"
-import { useMenuContext } from "@/context/menuContext"
-import { useProductContext } from "@/context/useProductContext"
+import { DEMO_MODE } from "@/demo/catalog"
+import { useEffect, useRef, useState } from "react"
+import { Link, NavLink, useLocation } from "react-router-dom"
+import {
+  HOME,
+  ABOUT,
+  FAQ,
+  SHOP,
+  CART,
+  LOGIN,
+  CURRENT_ADMIN,
+  CURRENT_CUSTOMER,
+} from "@/constants/routes"
+import { useUserContext } from "@/context/userContext"
+import { useCart } from "@/hooks/useCart"
 import { useTranslation } from "@/hooks/useTranslation"
-import { getIconByName } from "@/utils/getIconByName"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { FC } from "react"
-import { useLocation } from "react-router-dom"
-import { ActionButton } from "../ActionButton"
-import { Sidebar } from "../Sidebar"
-import { Logo } from "./Logo"
-import { NavLinks } from "./NavLinks"
-import { SearchBar } from "./SearchBar"
 import styles from "./navbar.module.scss"
-
-export const Navbar: FC = () => {
+export const Navbar = () => {
+  const { language, setLanguage } = useTranslation()
+  const { isLoggedIn, user } = useUserContext()
+  const { getAllProductsQuantity } = useCart()
+  const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const location = useLocation()
-  const currentPath = location.pathname
-  const { setShowSidebar, showSidebar } = useMenuContext()
-  const { categories, setSortCategory } = useProductContext()
-  const { components } = useTranslation()
-
+  const de = language === "de"
+  useEffect(() => {
+    document.documentElement.lang = language
+  }, [language])
   return (
-    <>
-      <header className={styles.header}>
-        <nav className={styles.navbar}>
-          <div className={styles.upperOptionsContainer}>
-            <div className={styles.openSidebarMobile}>
-              <ActionButton
-                action={() => setShowSidebar(true)}
-                text={
-                  <FontAwesomeIcon
-                    icon={getIconByName("faBars")}
-                    size={"2xl"}
-                    color='#fff'
-                  />
-                }
-                className={"openMobileMenu"}
-              />
-            </div>
-            <div className={styles.logoContainer}>
-              <Logo />
-            </div>
-            {!WITHOUT_NAVBAR.includes(currentPath) && (
-              <div
-                className={`${styles.navLinksContainerMobile} ${styles.showOnMobile}`}
-              >
-                <NavLinks />
-              </div>
-            )}
-          </div>
-          {!WITHOUT_NAVBAR.includes(currentPath) && (
-            <>
-              <div className={styles.hideOnMobile}>
-                <ActionButton
-                  action={() => setShowSidebar(true)}
-                  className={`navbarCategories`}
-                >
-                  <FontAwesomeIcon
-                    icon={getIconByName("faBars")}
-                    size={"xl"}
-                    color='#fff'
-                  />
-                  <span className={styles.categoryButtonText}>
-                    {components.navbar.showCategoriesButton}
-                  </span>
-                </ActionButton>
-              </div>
-
-              <div className={styles.searchbarContainer}>
-                <SearchBar />
-              </div>
-              <div
-                className={`${styles.navLinksContainer} ${styles.hideOnTablet}`}
-              >
-                <NavLinks />
-              </div>
-            </>
-          )}
+    <header
+      className={styles.header}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false)
+          menuButton.current?.focus()
+        }
+      }}
+    >
+      {DEMO_MODE && (
+        <p className={styles.demo}>
+          {de
+            ? "Demo · Beispieldaten · Keine echten Zahlungen"
+            : "Demo · Sample catalog · No real payments"}
+        </p>
+      )}
+      <nav
+        className={styles.navbar}
+        aria-label={de ? "Hauptnavigation" : "Main navigation"}
+      >
+        <Link className={styles.logo} to={HOME} aria-label='Oylo home'>
+          oylo<span>THE BOTANICAL EDIT</span>
+        </Link>
+        <div className={styles.desktop}>
+          <NavLink to={SHOP}>
+            {de ? "Die Kollektion" : "The collection"}
+          </NavLink>
+          <NavLink to={ABOUT}>{de ? "Über Oylo" : "Our story"}</NavLink>
+          <NavLink to={FAQ}>FAQ</NavLink>
+        </div>
+        <div className={styles.actions}>
+          <button
+            type='button'
+            aria-label={de ? "Switch to English" : "Auf Deutsch wechseln"}
+            onClick={() => setLanguage(de ? "en" : "de")}
+          >
+            {language.toUpperCase()}
+          </button>
+          <Link
+            to={
+              isLoggedIn
+                ? user?.role?.name === "admin"
+                  ? CURRENT_ADMIN
+                  : CURRENT_CUSTOMER
+                : LOGIN
+            }
+          >
+            {de ? "Konto" : "Account"}
+          </Link>
+          <Link
+            to={CART}
+            aria-label={`${de ? "Warenkorb" : "Shopping cart"}: ${getAllProductsQuantity}`}
+          >
+            {de ? "Tasche" : "Bag"}{" "}
+            <span className={styles.count}>{getAllProductsQuantity}</span>
+          </Link>
+          <button
+            ref={menuButton}
+            aria-label={de ? "Menü" : "Menu"}
+            type='button'
+            className={styles.toggle}
+            aria-expanded={open}
+            aria-controls='mobile-navigation'
+            onClick={() => setOpen(!open)}
+          >
+            {open ? "×" : "☰"}
+            <span className={styles.srOnly}>{de ? "Menü" : "Menu"}</span>
+          </button>
+        </div>
+      </nav>
+      {open && (
+        <nav
+          id='mobile-navigation'
+          className={styles.mobile}
+          aria-label={de ? "Mobile Navigation" : "Mobile navigation"}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              setOpen(false)
+              menuButton.current?.focus()
+            }
+          }}
+        >
+          <Link to={SHOP} onClick={() => setOpen(false)} key={location.key}>
+            {de ? "Kollektion entdecken" : "Explore all oils"} →
+          </Link>
+          <Link to={ABOUT} onClick={() => setOpen(false)}>
+            {de ? "Über Oylo" : "Our story"}
+          </Link>
+          <Link to={FAQ} onClick={() => setOpen(false)}>
+            FAQ
+          </Link>
         </nav>
-
-        {showSidebar && (
-          <Sidebar
-            items={categories}
-            setShowSidebar={setShowSidebar}
-            setItems={setSortCategory}
-            showSidebar={showSidebar}
-          />
-        )}
-      </header>
-    </>
+      )}
+    </header>
   )
 }

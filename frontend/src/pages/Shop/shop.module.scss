@@ -1,25 +1,80 @@
-@use "@/styles/theme" as theme;
-@use "@/styles/media" as media;
-@use "@/styles/helpers/mixins" as *;
-
 .wrapper {
-  @include flex-column-align-center;
-  @include margin-page-wrapper;
-}
-
-.productsSection {
-  width: 80%;
-  min-height: theme.$min-height-page-small;
-
-  @include flex-column-all-center;
-
-  @include media.widescreen-down {
-    width: 90%;
+  max-width: 1320px;
+  width: calc(100% - 80px);
+  margin: 64px auto 96px;
+  min-height: 65vh;
+  > header {
+    padding-bottom: 48px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--color-border-control);
+    > p:first-child {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+    }
+    h1 {
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      letter-spacing: -0.03em;
+      margin: 18px 0 24px;
+    }
+    p {
+      color: var(--color-text-secondary);
+      max-width: 440px;
+      font-size: 14px;
+    }
   }
 }
-
-.listContainer {
-  margin: theme.$spacing-huge 0;
-
-  @include flex-all-center;
+.productsSection {
+  width: 100%;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 24px;
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1 1 200px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  input,
+  select {
+    padding: 12px 14px;
+    min-height: 48px;
+    border: 1px solid var(--color-border-control);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: 14px;
+  }
+}
+.reset {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-text-secondary);
+  padding: 8px 0;
+  margin-bottom: 24px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  min-height: 44px;
+}
+@media (max-width: 650px) {
+  .wrapper {
+    width: calc(100% - 40px);
+    margin-top: 40px;
+    > header {
+      padding-bottom: 32px;
+    }
+  }
+  .filters {
+    gap: 16px;
+    label {
+      flex-basis: 120px;
+    }
+    label:first-child {
+      flex-basis: 100%;
+    }
+  }
 }

@@ -168,7 +168,7 @@
   },
   "components": {
     "addOneToCartButton": {
-      "text": "add to cart"
+      "text": "Add to bag"
     },
     "accountHeader": {
       "greeting": "Welcome,",
@@ -228,7 +228,6 @@
       "showButton": "Create product",
       "hideButton": "Hide form"
     },
-
     "crud": {
       "forms": {
         "shippingData": {},
@@ -329,7 +328,6 @@
       "roll": "Roll On",
       "massageOil": "Massage Oils"
     },
-
     "createUserForm": {
       "submitButton": "Create User",
       "showButton": "Show Form",
@@ -398,7 +396,7 @@
     },
     "productCard": {
       "loading": "Loading product",
-      "addProductButton": "add to cart",
+      "addProductButton": "Add to bag",
       "addProductButtonLabel": "Add product to your shop cart"
     },
     "productDetailsCard": {

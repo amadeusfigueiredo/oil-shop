@@ -1,6 +1,8 @@
 @use "minireset.css/minireset.min";
 @use "./media";
 @use "./theme";
+@use "./tokens";
+@use "./fonts";
 
 html {
   overflow-y: scroll;
@@ -15,4 +17,65 @@ body {
   font-family: theme.$font-family-primary;
   font-size: theme.$font-size-medium;
   color: theme.$font-color-primary;
+}
+
+body {
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+* {
+  box-sizing: border-box;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid var(--color-action);
+  outline-offset: 4px;
+}
+h1,
+h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+h2 {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+  accent-color: var(--color-action);
+}
+
+::selection {
+  background: #dfe5d4;
+  color: #29352e;
+}
+a,
+button {
+  touch-action: manipulation;
 }

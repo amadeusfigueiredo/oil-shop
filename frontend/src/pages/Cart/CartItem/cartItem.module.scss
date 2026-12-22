@@ -1,94 +1,51 @@
-@use "@/styles/theme" as theme;
-@use "@/styles/media" as media;
-@use "@/styles/helpers/mixins" as *;
-
 .cartItem {
-  @include flex-align-center;
-
-  @include media.widescreen-down {
-    flex-direction: column;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
 }
-
 .body {
-  @include flex-align-center;
-
-  flex-grow: 1;
-  flex-shrink: 1;
-
-  @include media.widescreen-down {
-    width: 100%;
-    margin-bottom: theme.$spacing-semi-regular;
-  }
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: 1 1 240px;
+  min-width: 0;
 }
-
 .image {
-  width: 3.5rem;
-  min-height: 90px;
-  max-height: 90px;
+  width: 64px;
+  height: 96px;
   object-fit: contain;
-  margin-right: theme.$spacing-large;
-
-  @include media.widescreen-down {
-    width: 2.75rem;
-    min-height: 80px;
-    max-height: 80px;
-  }
 }
-
 .details {
-  width: 60%;
-  overflow: hidden;
-
-  @include flex-column;
-
-  @include media.mobile {
-    width: 172px;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
 }
-
 .detailsName {
-  @include typography-medium-semibold;
+  font-weight: 700;
 }
-
 .detailsItem {
-  @include typography-small-normal;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
 }
-
 .selectors {
-  @include flex-align-center;
-
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-
-  @include media.widescreen-down {
-    width: 100%;
-    margin-bottom: 4px;
-  }
+  gap: 16px;
+  flex-wrap: wrap;
 }
-
-.buttons {
-  @include flex-align-center;
-}
-
-.quantity {
-  width: 80px;
-
-  @include flex-all-center;
-
-  @include media.mobile {
-    width: 60px;
-  }
-}
-
 .cost {
-  width: 120px;
-
-  @include flex-all-center;
+  font-weight: 700;
 }
-
-.deleteButtonWrapper {
-  flex-basis: 0;
-  flex-grow: 1;
-
-  @include flex-justify-end;
+.deleteButtonWrapper button {
+  background: transparent;
+  color: var(--color-text-secondary);
+  padding: 8px 12px;
+}
+@media (max-width: 599px) {
+  .selectors {
+    width: 100%;
+  }
 }
